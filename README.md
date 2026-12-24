@@ -22,9 +22,11 @@ It is made for Triforge 1.0.0, with your own copy of the game already added in t
 ## Open the menu
 
 - Keyboard: **K**
-- Controller: **click the left stick**
+- Controller: **left trigger** (LT, L2 or ZL)
 
-You can change both at the bottom of the menu. The menu is also in the game under **Options > Mods > Cheats**. If the game already uses that key or button for something else, pick another one.
+You can give it any other free key or button, or two held together: open the menu, go to **Change what opens it** at the bottom, choose a line and press what you want. If you pick something the game needs, it tells you. The mod cannot see what your other mods use, so if two things open at once, change it here.
+
+The menu is also in the game under **Options > Mods > Cheats**.
 
 ## The cheats
 

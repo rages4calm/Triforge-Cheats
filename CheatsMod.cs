@@ -16,11 +16,11 @@ public sealed class CheatsMod : Mod
 {
     public override string Id => "Cheats";
     public override string Name => "Cheats";
-    public override Version Version => new(1, 0, 0);
+    public override Version Version => new(1, 0, 1);
     public override string Author => "Crono";
     public override string Website => "https://github.com/rages4calm/Triforge-Cheats";
     public override string Description =>
-        "A cheat menu you open while you play (K, or a click of the left stick). Never get hurt, endless magic, bombs, arrows, "
+        "A cheat menu you open while you play (K, or the left trigger). Never get hurt, endless magic, bombs, arrows, "
         + "rupees and keys, walk through walls, run faster, beat enemies in one hit, choose every item, bottle, heart, pendant "
         + "and crystal, and travel to any dungeon or town of both worlds. Everything is off until you turn it on. It is made "
         + "so the story still works when you take items early: people stay where they should be, and no gift of the story replaces a "

@@ -1,17 +1,15 @@
-using Microsoft.Xna.Framework.Input;
 using Triforge.Api;
-using Buttons = Triforge.Api.Buttons;
 
 namespace Cheats;
 
-/// <summary>The cheats' menu, and the key and the controller button that open it while playing.</summary>
+/// <summary>The cheats' menu, and its opening while playing.</summary>
 internal sealed class CheatMenu
 {
-    private readonly ModContext _ctx;
     private readonly Powers _powers;
     private readonly Travel _travel;
+    private readonly Opener _opener;
 
-    public CheatMenu(ModContext ctx, Powers powers, Travel travel) => (_ctx, _powers, _travel) = (ctx, powers, travel);
+    public CheatMenu(ModContext ctx, Powers powers, Travel travel) => (_powers, _travel, _opener) = (powers, travel, new Opener(ctx));
 
     private bool May => _powers.Allowed && _powers.Get(Powers.Master);
     private bool Now => _powers.CanChange && _powers.Get(Powers.Master);
@@ -62,8 +60,8 @@ internal sealed class CheatMenu
         m.Submenu("Travel", Places, "Go to a dungeon or a town of either world, or back to a spot you marked. Opens once Zelda is safe in the Sanctuary, and while nobody walks with Link.", () => CanTravel);
 
         m.Header("This menu");
-        m.Choice("Key", s_keys.Select(k => (k, k == Keys.None ? "None" : k.ToString())).ToArray(), () => Key, v => Key = v, "Opens this menu while you play. It is always in Options > Mods > Cheats too. A key the game already uses does not open it.");
-        m.Choice("Controller", s_pads, () => Pad, v => Pad = v, "Opens this menu while you play.");
+        m.Text(() => $"Opens with: {Opener.Show(_opener.Get(true))} on the keyboard, {Opener.Show(_opener.Get(false))} on a controller.");
+        m.Screen("Change what opens it", () => Game.Ui.Screens.Open(new OpenerScreen(_opener)), "Give it any free key or button, or two held together. Useful when another mod uses the same one. This menu is always in Options > Mods > Cheats too.");
         m.Button("Turn every cheat off", _powers.AllOff, "Every switch above back to off. What you gave yourself stays.", () => _powers.Count != 0 || _powers.Frozen);
         if (_powers.IsOnline && _powers.IsHost)
             m.Toggle("Everyone may cheat", () => _powers.EveryoneMay, v => _powers.EveryoneMay = v, "You host this game: let the players who joined use cheats too.");
@@ -223,49 +221,10 @@ internal sealed class CheatMenu
             m.Button(place.Name, () => { _powers.Used(); _travel.Go(place); }, place.Help, () => CanTravel);
     }
 
-    // ---------------------------------------------------------------- the key and the button
-
-    private static readonly Keys[] s_keys =
-    {
-        Keys.None, Keys.K, Keys.G, Keys.H, Keys.J, Keys.L, Keys.M, Keys.N, Keys.O, Keys.T, Keys.U, Keys.Y, Keys.Tab, Keys.Insert, Keys.Home, Keys.End, Keys.PageUp, Keys.PageDown,
-    };
-
-    private static readonly (string, string)[] s_pads = { ("", "None"), ("L3", "Left stick click"), ("R3", "Right stick click"), ("Back", "Back / Select") };
-
-    private Keys Key
-    {
-        get => (Keys)_ctx.Settings.Get("Key", (int)Keys.K);
-        set => _ctx.Settings.Set("Key", (int)value);
-    }
-
-    private string Pad
-    {
-        get => _ctx.Settings.Get("Controller", "L3");
-        set => _ctx.Settings.Set("Controller", value);
-    }
-
-    private bool _held = true;   // held since before: not a press
+    // ---------------------------------------------------------------- opening it while playing
 
     public void Start() => Game.Events.Frame.Ended.Subscribe(_ =>
     {
-        bool held = IsOpenerHeld();
-        bool pressed = held && !_held;
-        _held = held;
-        if (pressed && Game.World.IsPlaying) Game.Ui.Screens.Open(Main());
+        if (_opener.WasPressed() && Game.World.IsPlaying) Game.Ui.Screens.Open(Main());
     });
-
-    private bool IsOpenerHeld()
-    {
-        var c = Game.Controls;
-        if (Key != Keys.None && ControlInput.OfKey(Key) is { } key && c.IsHeld(key) && !Taken(key, true)) return true;
-        return Pad.Length != 0 && ControlInput.OfController(Pad) is { } pad && c.IsHeld(pad) && !Taken(pad, false);
-    }
-
-    // The player gave that key to the game itself, or to its pause menu.
-    private static bool Taken(ControlInput input, bool keyboard)
-    {
-        var c = Game.Controls;
-        return c.All.Any(b => input.Equals(keyboard ? c.Keyboard(b) : c.Controller(b)))
-            || (keyboard ? c.MenuKeyboard : c.MenuController).Contains(input);
-    }
 }
