@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "tags": [
+    "cheats",
+    "menu",
+    "items",
+    "travel",
+    "accessibility"
+  ],
+  "changes": "First version.\n\n- A cheat menu while you play: K, or a click of the left stick.\n- Health, supplies, moving, fighting, items, dungeons and travel. Everything is off until you turn it on.\n- Made so the story still works when you take items early: Zelda and the priest stay where they should be, no gift of the story replaces a better item, and every boss still gives his pendant or crystal."
+}

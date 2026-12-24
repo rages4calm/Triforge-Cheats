@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Cheats mod for Triforge, laid out as Triforge's own mod template. The first build asks where Triforge is on this
+    computer and makes a copy of it in .triforge\Game to build against (or: dotnet build -p:TriforgeGame=FOLDER).
+    dotnet publish -p:PublishProfile=Triforge makes the .tfmod in .triforge\Packages.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <Import Project="Triforge.Mod.targets" />
+</Project>
