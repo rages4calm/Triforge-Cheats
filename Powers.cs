@@ -151,6 +151,7 @@ internal sealed class Powers
     {
         if (_couldCheat != Allowed) { _couldCheat = Allowed; Apply(); }   // joined another's game, or left it
         if (Game.World.Here == null || !Allowed || !Get(Master)) return;
+        if (!WasUsed && Count != 0) Used();   // (turned on before this game file was picked: the switches are kept from one to the next)
         var link = Game.Link;
         if (Get(Walls)) Game.Memory.cheatWalkThroughWalls = 1;   // (a file or a state loaded clears it)
         if (Get(Magic) && link.Magic < link.Limits.MaxMagic) link.Magic = link.Limits.MaxMagic;
