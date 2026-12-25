@@ -4,20 +4,17 @@ A cheat menu you open while you play [Triforge](https://github.com/Lejiww/Trifor
 
 ![The cheat menu](docs/1-cheats.png)
 
-## Download
-
-**[Get the latest version](https://github.com/rages4calm/Triforge-Cheats/releases/latest)**: download the file that ends in `.tfmod`.
+## Install
 
 It is made for Triforge 1.0.0, with your own copy of the game already added in the launcher.
 
-## Install
+1. Open Triforge's launcher and go to **Browse**.
+2. Find **Cheats** and press **Install…**
+3. Tick your profile, then press **Install in 1 profile**.
 
-1. Open Triforge's launcher and go to **My mods**.
-2. Press **+ Add a .tfmod** and choose the file you downloaded.
-3. The launcher says the mod does not come from the catalogue and asks before adding it. That is normal for a mod you downloaded yourself. Press **Add it**.
-4. Press **Install…** next to Cheats, tick your profile, then press **Install in 1 profile**.
+**To update:** open your profile's mods in the launcher and press **Update** next to Cheats, or **Update all**.
 
-**To update:** download the newer `.tfmod` from the releases page, add it in **My mods** the same way, then press **Update** next to Cheats in your profile's mods.
+**Without Browse:** download the `.tfmod` file from the [latest release](https://github.com/rages4calm/Triforge-Cheats/releases/latest). In the launcher, go to **My mods**, press **+ Add a .tfmod**, choose the file, then press **Install…** next to Cheats.
 
 ## Open the menu
 
