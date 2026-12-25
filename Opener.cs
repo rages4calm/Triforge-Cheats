@@ -6,11 +6,13 @@ namespace Cheats;
 
 /// <summary>
 /// What opens the cheats' menu while playing: one input or two held together, on the keyboard and on a controller. The
-/// player gives them (<see cref="OpenerScreen"/>), so that they never have to share one with the game or another mod.
+/// player gives them (<see cref="OpenerScreen"/>, or the Keybind Manager mod when it is there), so that they never have to
+/// share one with the game or another mod.
 /// </summary>
 internal sealed class Opener
 {
     private const string KeyboardSetting = "OpenKeys", ControllerSetting = "OpenButtons", Unset = "?";
+    private const string FromManager = "OpenFromKeybindManager";
 
     private readonly ModContext _ctx;
     private ControlInput[] _keyboard, _controller;
@@ -22,15 +24,19 @@ internal sealed class Opener
         string keys = ctx.Settings.Get(KeyboardSetting, Unset), pad = ctx.Settings.Get(ControllerSetting, Unset);
         _keyboard = Read(keys != Unset ? keys : ((Keys)ctx.Settings.Get("Key", (int)Keys.K)).ToString(), true);
         _controller = Read(pad != Unset ? pad : ctx.Settings.Get("Controller", "L2"), false);
+        TellKeybindManager();
     }
 
     /// <summary>One input, two held together, or none.</summary>
     public ControlInput[] Get(bool keyboard) => keyboard ? _keyboard : _controller;
 
-    public void Set(bool keyboard, params ControlInput[] inputs)
+    public void Set(bool keyboard, params ControlInput[] inputs) => Set(keyboard, false, inputs);
+
+    private void Set(bool keyboard, bool manager, ControlInput[] inputs)
     {
         if (keyboard) _keyboard = inputs; else _controller = inputs;
         _ctx.Settings.Set(keyboard ? KeyboardSetting : ControllerSetting, string.Join("|", inputs.Select(NameToKeep)));
+        _ctx.Settings.Set(FromManager + (keyboard ? "Keys" : "Buttons"), manager);
     }
 
     /// <summary>K and the left trigger: neither the game nor its online chat (T and L3) uses them.</summary>
@@ -39,6 +45,31 @@ internal sealed class Opener
         Set(true, ControlInput.OfKey(Keys.K));
         Set(false, ControlInput.OfController("L2"));
     }
+
+    // ---------------------------------------------------------------- the Keybind Manager
+
+    // Ficus117's Keybind Manager lists the keys that mods tell of here, in the words of its ForModders/ModKey.cs
+    // (github.com/Ficus117/TriforgeKeybinder). Without that mod nobody reads the list. ModKey itself keeps one input only:
+    // two held together are told as the manager shows the pause menu's, with " + ".
+    private void TellKeybindManager()
+    {
+        const string shared = "Triforge.Keybinds.v1";
+        var all = AppDomain.CurrentDomain.GetData(shared) as IList<IDictionary<string, object>>;
+        if (all == null) AppDomain.CurrentDomain.SetData(shared, all = new List<IDictionary<string, object>>());
+        string Told(bool keyboard) => string.Join(" + ", Get(keyboard).Select(NameToKeep));
+        lock (all)
+            all.Add(new Dictionary<string, object>
+            {
+                ["mod"] = _ctx.Mod.Id, ["id"] = "open", ["name"] = "Open the cheats", ["scope"] = "", ["mouse"] = false,
+                ["getKey"] = (Func<string>)(() => Told(true)), ["setKey"] = (Action<string>)(v => Set(true, true, Read(v ?? "", true))),
+                ["getPad"] = (Func<string>)(() => Told(false)), ["setPad"] = (Action<string>)(v => Set(false, true, Read(v ?? "", false))),
+            });
+    }
+
+    /// <summary>Why what is given now does not open the menu (null: it does). The manager moves the game's own actions and
+    /// shows what clashes itself: what the player gave there is taken as it is.</summary>
+    public string Problem(bool keyboard) =>
+        Get(keyboard).Length == 0 || _ctx.Settings.Get(FromManager + (keyboard ? "Keys" : "Buttons"), false) ? null : Refusal(Get(keyboard));
 
     // ---------------------------------------------------------------- while playing
 
@@ -55,7 +86,7 @@ internal sealed class Opener
     private bool IsHeld(bool keyboard)
     {
         var inputs = Get(keyboard);
-        return inputs.Length != 0 && inputs.All(Game.Controls.IsHeld) && Refusal(inputs) == null;
+        return inputs.Length != 0 && inputs.All(Game.Controls.IsHeld) && Problem(keyboard) == null;
     }
 
     // ---------------------------------------------------------------- what the game has already

@@ -16,7 +16,7 @@ public sealed class CheatsMod : Mod
 {
     public override string Id => "Cheats";
     public override string Name => "Cheats";
-    public override Version Version => new(1, 0, 1);
+    public override Version Version => new(1, 1, 0);
     public override string Author => "Crono";
     public override string Website => "https://github.com/rages4calm/Triforge-Cheats";
     public override string Description =>

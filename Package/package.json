@@ -7,5 +7,5 @@
     "travel",
     "accessibility"
   ],
-  "changes": "1.0.1\n\n- Choose what opens the menu: press any free key or controller button, or hold two together. It is at the bottom of the menu, under Change what opens it.\n- It tells you when the game already uses what you pressed.\n- On a controller, the left trigger opens the menu at first. A click of the left stick also opened the Item Map and Checklist mod, and the online chat. A key or button you chose before stays."
+  "changes": "1.1.0\n\n- Works with the Keybind Manager mod by Ficus117: what opens the cheats is in its table (Options > Controls > Keybinds), with a warning when something else uses the same key or button. You do not need that mod.\n- What you chose before stays."
 }

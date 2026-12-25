@@ -124,8 +124,7 @@ internal sealed class OpenerScreen : ModHdScreen
         }
 
         // what just happened, else what is wrong with the chosen line (the game took that button since)
-        var now = _row == RestoreRow ? Array.Empty<ControlInput>() : _opener.Get(_row == KeyboardRow);
-        string wrong = _status == null && now.Length != 0 ? Opener.Refusal(now) : null;
+        string wrong = _status == null && _row != RestoreRow ? _opener.Problem(_row == KeyboardRow) : null;
         if ((_status ?? wrong) is { } text) p.Paragraph(text, left, y + 10 * S, width, _status != null ? _ink : UiTheme.Bad);
 
         if (!_listening) p.Hints(M, p.Height - 42 * S, ("↑ ↓", "Choose"), ("Enter / A", "Change"), ("Del / Y", "Clear"), ("Esc / B", "Back"));

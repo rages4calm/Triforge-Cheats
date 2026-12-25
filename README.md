@@ -26,6 +26,8 @@ It is made for Triforge 1.0.0, with your own copy of the game already added in t
 
 You can give it any other free key or button, or two held together: open the menu, go to **Change what opens it** at the bottom, choose a line and press what you want. If you pick something the game needs, it tells you. The mod cannot see what your other mods use, so if two things open at once, change it here.
 
+**With the [Keybind Manager](https://github.com/Ficus117/TriforgeKeybinder) mod by Ficus117**, it is also in **Options > Controls > Keybinds**, next to the game's keys and those of your other mods, and anything that clashes is shown in red. You do not need that mod to use this one.
+
 The menu is also in the game under **Options > Mods > Cheats**.
 
 ## The cheats
