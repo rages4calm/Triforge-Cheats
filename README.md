@@ -6,7 +6,7 @@ A cheat menu you open while you play [Triforge](https://github.com/Lejiww/Trifor
 
 ## Install
 
-It is made for Triforge 1.0.0, with your own copy of the game already added in the launcher.
+It is made for Triforge 1.0.4 or newer, with your own copy of the game already added in the launcher.
 
 1. Open Triforge's launcher and go to **Browse**.
 2. Find **Cheats** and press **Install…**
