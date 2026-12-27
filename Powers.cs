@@ -54,8 +54,10 @@ internal sealed class Powers
     public bool Frozen
     {
         get => Game.Actors.AreHeld;
-        set { Game.Actors.AreHeld = value; if (value) Used(); }
+        set { Game.Actors.AreHeld = _froze = value; if (value) Used(); }
     }
+
+    private bool _froze;   // by this mod: what another one holds still (a scene of the tower) is not its to let go
 
     /// <summary>Every cheat off (what Link was given stays).</summary>
     public void AllOff()
@@ -76,8 +78,8 @@ internal sealed class Powers
         set { _rules = new OnlineRules { Everyone = value }; _ctx.Server.Send("rules", _rules); }
     }
 
-    /// <summary>This player may cheat: alone, hosting, or allowed by the host.</summary>
-    public bool Allowed => IsHost || _rules.Everyone;
+    /// <summary>This player may cheat: nobody in the tower, elsewhere whoever is alone, hosts, or is allowed by the host.</summary>
+    public bool Allowed => !Tower.IsClimbing && (IsHost || _rules.Everyone);
 
     /// <summary>Link is in a game file, and this player may change it.</summary>
     public bool CanChange => Allowed && Game.World.Here != null;
@@ -99,6 +101,7 @@ internal sealed class Powers
     {
         _ctx.Server.OnShared<OnlineRules>("rules", r => { _rules = r ?? new(); Apply(); });
         Game.Events.Frame.Ended.Subscribe(_ => Frame());
+        Game.Events.Game.StateLoaded.Subscribe(_ => { if (!Active(Walls)) Game.Memory.cheatWalkThroughWalls = 0; });   // (a state brings the walls of its own moment)
         Game.Events.Player.Damaging.Subscribe(e =>
         {
             if (!Active(NoDamage)) return;
@@ -149,10 +152,11 @@ internal sealed class Powers
 
     private void Frame()
     {
-        if (_couldCheat != Allowed) { _couldCheat = Allowed; Apply(); }   // joined another's game, or left it
+        if (_couldCheat != Allowed) { _couldCheat = Allowed; Apply(); }   // joined another's game, or left it; into the tower, or out of it
+        if (_froze && (Tower.IsClimbing || !Game.Actors.AreHeld)) Frozen = false;   // (the climb ends it, as a file or a state loaded does)
         if (Game.World.Here == null || !Allowed || !Get(Master)) return;
         var link = Game.Link;
-        if (Get(Walls)) Game.Memory.cheatWalkThroughWalls = 1;   // (a file or a state loaded clears it)
+        if (Get(Walls)) Game.Memory.cheatWalkThroughWalls = 1;   // (a file loaded clears it, a state brings its own)
         if (Get(Magic) && link.Magic < link.Limits.MaxMagic) link.Magic = link.Limits.MaxMagic;
         if (Get(Bombs) && link.Bombs == 0) link.Bombs = 1;       // (with none, the item menu does not let him take them)
         if (Get(Rupees) && link.Rupees < link.Limits.MaxRupees) link.Rupees = link.Limits.MaxRupees;

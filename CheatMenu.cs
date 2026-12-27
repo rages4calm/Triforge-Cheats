@@ -21,6 +21,7 @@ internal sealed class CheatMenu
     {
         var m = new ModMenu("Cheats", "Everything is off until you turn it on");
         m.Text(Status);
+        if (Tower.IsClimbing) return m;   // the reason alone: a switch that cannot be used would still show On
         Switch(m, "Cheats", Powers.Master, "The main switch. Off: no cheat works, and your choices below are kept for when you turn it back on.", () => _powers.Allowed);
 
         m.Header("Health and supplies");
@@ -70,6 +71,7 @@ internal sealed class CheatMenu
 
     private string Status()
     {
+        if (Tower.IsClimbing) return Tower.Answer.Replace('\n', ' ') + " What you chose here is kept for when you leave the tower.";
         if (!_powers.Allowed) return "You joined someone else's game: only the host can cheat, unless they allow everyone.";
         int n = _powers.Count;
         string on = !_powers.Get(Powers.Master) ? "Cheats are switched off." : n == 0 ? "No cheat is on." : n == 1 ? "1 cheat is on." : $"{n} cheats are on.";
@@ -225,6 +227,7 @@ internal sealed class CheatMenu
 
     public void Start() => Game.Events.Frame.Ended.Subscribe(_ =>
     {
-        if (_opener.WasPressed() && Game.World.IsPlaying) Game.Ui.Screens.Open(Main());
+        if (!_opener.WasPressed() || !Game.World.IsPlaying) return;
+        if (Tower.IsClimbing) Tower.Refuse(); else Game.Ui.Screens.Open(Main());
     });
 }

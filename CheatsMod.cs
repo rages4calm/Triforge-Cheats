@@ -16,7 +16,7 @@ public sealed class CheatsMod : Mod
 {
     public override string Id => "Cheats";
     public override string Name => "Cheats";
-    public override Version Version => new(1, 1, 0);
+    public override Version Version => new(1, 2, 0);
     public override string Author => "Crono";
     public override string Website => "https://github.com/rages4calm/Triforge-Cheats";
     public override string Description =>
@@ -24,7 +24,8 @@ public sealed class CheatsMod : Mod
         + "rupees and keys, walk through walls, run faster, beat enemies in one hit, choose every item, bottle, heart, pendant "
         + "and crystal, and travel to any dungeon or town of both worlds. Everything is off until you turn it on. It is made "
         + "so the story still works when you take items early: people stay where they should be, and no gift of the story replaces a "
-        + "better one. What you give yourself is kept when you save. Playing online, only the host can cheat unless they allow everyone.";
+        + "better one. What you give yourself is kept when you save. Playing online, only the host can cheat unless they allow everyone. "
+        + "In Hyrule Below, the tower of a hundred floors, the cheats take a rest: enjoy the climb!";
 
     // On the server: whether the players who joined may cheat. Only an operator (the host) changes it.
     public override void LoadServer(ModServer server)
@@ -43,6 +44,7 @@ public sealed class CheatsMod : Mod
 
     public override void Load(ModContext context)
     {
+        Tower.Tell();
         var powers = new Powers(context);
         var travel = new Travel(context);
         var menu = new CheatMenu(context, powers, travel);

@@ -63,6 +63,7 @@ internal sealed class Travel
 
     public void Start() => Game.Events.Frame.Ended.Subscribe(_ =>
     {
+        if (Tower.IsClimbing) _going = null;   // chosen just before the climb: it does not take him out of it
         if (_going == null) return;
         if (!Game.World.IsPlaying)
         {

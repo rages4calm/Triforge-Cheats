@@ -63,6 +63,7 @@ The game was made to be played in one order. This mod looks after the parts that
 - Walk through walls can take you to a place with no way out. Use Travel to come back.
 - Without the Moon Pearl, Link is a bunny in the Dark World. The Magic Mirror takes him back, or turn on "Never a bunny".
 - Playing online, only the host can cheat, unless the host allows everyone.
+- In Hyrule Below, the tower of a hundred floors, the cheats take a rest: enjoy the climb, and find them as you left them when you come out.
 
 **Not tested yet:** playing online with other people, a whole game from start to end with cheats on, every boss with extra hit power, the Randomizer, and anything other than Windows. If something goes wrong, please [open an issue](https://github.com/rages4calm/Triforge-Cheats/issues).
 

@@ -7,5 +7,5 @@
     "travel",
     "accessibility"
   ],
-  "changes": "1.1.0\n\n- Works with the Keybind Manager mod by Ficus117: what opens the cheats is in its table (Options > Controls > Keybinds), with a warning when something else uses the same key or button. You do not need that mod.\n- What you chose before stays."
+  "changes": "1.2.0\n\n- In Hyrule Below, the tower of a hundred floors, the cheats take a rest: enjoy the climb! What you had turned on goes off as you start, and is back when you leave.\n- Fixed: a save state made while \"Walk through walls\" was on left the walls open, even after you had turned it off.\n- The rest is as before, and what you chose stays."
 }

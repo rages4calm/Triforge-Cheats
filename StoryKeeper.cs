@@ -32,6 +32,7 @@ internal sealed class StoryKeeper
 
     private void Frame()
     {
+        if (Tower.IsClimbing) { _before = null; return; }   // what the tower gives him is not the story's: no better sword from before is put back over it, no mark moves on
         if (Game.World.Here == null || !_powers.WasUsed)
         {
             KeepZelda(false);
