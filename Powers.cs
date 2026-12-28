@@ -155,6 +155,7 @@ internal sealed class Powers
         if (_couldCheat != Allowed) { _couldCheat = Allowed; Apply(); }   // joined another's game, or left it; into the tower, or out of it
         if (_froze && (Tower.IsClimbing || !Game.Actors.AreHeld)) Frozen = false;   // (the climb ends it, as a file or a state loaded does)
         if (Game.World.Here == null || !Allowed || !Get(Master)) return;
+        if (!WasUsed && Count != 0) Used();   // (turned on before this game file was picked: the switches are kept from one to the next)
         var link = Game.Link;
         if (Get(Walls)) Game.Memory.cheatWalkThroughWalls = 1;   // (a file loaded clears it, a state brings its own)
         if (Get(Magic) && link.Magic < link.Limits.MaxMagic) link.Magic = link.Limits.MaxMagic;
